@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSRC Members Directory | ResQMatch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<!-- Prospect Name ABOVE the Header (Section 3.1) -->
+<div class="bg-dark text-white text-center py-2 px-3">
+    <strong class="small">ResQMatch: A Volunteer Allocation System Designed for Local Municipal DRRM Operations</strong>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">ResQMatch | NSRC DRRM</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link text-white" href="/dashboard">Home</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/profile">Profile</a></li>
+                <li class="nav-item"><a class="nav-link active fw-semibold" href="/members">Members</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/events">Events</a></li>
+                {% if role == 'admin' %}
+                <li class="nav-item"><a class="nav-link text-warning fw-bold" href="/admin-dashboard">Security Monitor</a></li>
+                {% endif %}
+                <li class="nav-item"><a class="nav-link disabled text-white-50" href="#">Settings</a></li>
+                <li class="nav-item ms-lg-2"><a class="btn btn-outline-light btn-sm" href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 text-danger fw-bold">NSRC Responder Directory (A–Z)</h4>
+            <span class="badge bg-secondary">{{ members|length }} Registered Members</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name (Last, First)</th>
+                            {% if role == 'admin' %}<th>Student ID</th>{% endif %}
+                            <th>Course & Year</th>
+                            <th>Facebook Profile</th>
+                            <th>DRRM Skills</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for m in members %}
+                        <tr>
+                            <td class="fw-bold">
+                                {{ m.family_name }}, {{ m.first_name }}
+                                {% if m.user_role == 'admin' %}<span class="badge bg-danger ms-1">Admin</span>{% endif %}
+                            </td>
+                            {% if role == 'admin' %}<td>{{ m.id_number }}</td>{% endif %}
+                            <td>{{ m.course }} ({{ m.year_level }})</td>
+                            <td>{{ m.fb_name }}</td>
+                            <td><span class="badge bg-danger">{{ m.drrm_skill }}</span></td>
+                            <td class="text-end">
+                                <a href="/members/{{ m.id }}" class="btn btn-sm btn-outline-danger">View Profile</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-3 text-muted mt-auto">
+    <small>&copy; 2026 Zydane Angelo B. Adanza. All rights reserved.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/idle_timeout.js"></script>
+</body>
+</html>

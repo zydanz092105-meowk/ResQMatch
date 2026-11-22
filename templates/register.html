@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ResQMatch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/register.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<!-- Prospect Name ABOVE the Header (Section 3.1) -->
+<div class="bg-dark text-white text-center py-2 px-3">
+    <strong class="small">ResQMatch: A Volunteer Allocation System Designed for Local Municipal DRRM Operations</strong>
+</div>
+
+<!-- Header with Upper-Right Links for Register Page (Section 3.2) -->
+<header class="bg-danger text-white shadow-sm">
+    <div class="container py-2 d-flex justify-content-between align-items-center">
+        <span class="fw-bold fs-5">NSRC DRRM Portal</span>
+        <nav class="d-flex gap-3">
+            <a href="/" class="text-white text-decoration-none fw-semibold">Home</a>
+            <span class="text-white-50">|</span>
+            <a href="/login" class="text-white text-decoration-none fw-semibold">Log-in</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container py-4 my-auto">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            {% if errors and errors.get("general") %}
+            <div class="alert alert-danger shadow-sm text-center">{{ errors.get("general") }}</div>
+            {% endif %}
+
+            <div class="card shadow border-0">
+                <div class="card-header bg-white py-3" id="wizardHeader">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold text-danger" id="stepTitle">Step 1 of 5: Academic Information</span>
+                        <span class="badge bg-secondary" id="stepBadge">1 / 5</span>
+                    </div>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-danger" id="stepProgress" role="progressbar" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <form method="POST" action="/register" id="registerForm" novalidate>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                        <!-- Honeypot field for bot protection (Protection #8) -->
+                        <div class="honeypot-field" aria-hidden="true">
+                            <label for="website_url">Website URL</label>
+                            <input type="text" name="website_url" id="website_url" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <!-- ================= STEP 1: ACADEMIC INFORMATION ================= -->
+                        <div class="step-pane active" id="step-1" data-step="1">
+                            <h5 class="fw-bold text-secondary mb-3">1. Academic Information</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="department">Department / College<span class="req-star">*</span></label>
+                                <input type="text" id="department" name="department" class="form-control" placeholder="e.g., College of Computing and Information Sciences" value="{{ form_data.get('department', '') }}">
+                                <div class="field-error" id="err-department">{{ errors.get('department', '') }}</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <label class="form-label fw-semibold" for="course">Course / Degree Program<span class="req-star">*</span></label>
+                                    <input type="text" id="course" name="course" class="form-control" placeholder="e.g., BS Information Technology" value="{{ form_data.get('course', '') }}">
+                                    <div class="field-error" id="err-course">{{ errors.get('course', '') }}</div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-semibold" for="year_level">Year Level<span class="req-star">*</span></label>
+                                    <select id="year_level" name="year_level" class="form-select">
+                                        <option value="">Select year...</option>
+                                        {% for yr in ['1st Year', '2nd Year', '3rd Year', '4th Year'] %}
+                                        <option value="{{ yr }}" {% if form_data.get('year_level') == yr %}selected{% endif %}>{{ yr }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <div class="field-error" id="err-year_level">{{ errors.get('year_level', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4 wizard-nav-btn">
+                                <a href="/login" class="btn btn-outline-secondary">&larr; Back to Log-in</a>
+                                <button type="button" class="btn btn-danger px-4 btn-next-step" data-current="1">Next &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- ================= STEP 2: PERSONAL INFORMATION ================= -->
+                        <div class="step-pane" id="step-2" data-step="2">
+                            <h5 class="fw-bold text-secondary mb-3">2. Personal Information</h5>
+
+                            <div class="row">
+                                <div class="col-md-5 mb-3">
+                                    <label class="form-label fw-semibold" for="id_number">ID Number<span class="req-star">*</span></label>
+                                    <input type="text" id="id_number" name="id_number" class="form-control" placeholder="xxxx-xxxx" value="{{ form_data.get('id_number', '') }}">
+                                    <div class="field-error" id="err-id_number">{{ errors.get('id_number', '') }}</div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label fw-semibold" for="birthdate">Birthdate<span class="req-star">*</span></label>
+                                    <input type="date" id="birthdate" name="birthdate" class="form-control" value="{{ form_data.get('birthdate', '') }}">
+                                    <div class="field-error" id="err-birthdate">{{ errors.get('birthdate', '') }}</div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label fw-semibold" for="age_display">Age</label>
+                                    <input type="text" id="age_display" class="form-control bg-light" readonly placeholder="Auto">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="first_name">First Name<span class="req-star">*</span></label>
+                                    <input type="text" id="first_name" name="first_name" class="form-control" maxlength="28" value="{{ form_data.get('first_name', '') }}">
+                                    <div class="field-error" id="err-first_name">{{ errors.get('first_name', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="middle_name">Middle Name<span class="opt-tag">optional</span></label>
+                                    <input type="text" id="middle_name" name="middle_name" class="form-control" maxlength="28" value="{{ form_data.get('middle_name', '') }}">
+                                    <div class="field-error" id="err-middle_name">{{ errors.get('middle_name', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-7 mb-3">
+                                    <label class="form-label fw-semibold" for="family_name">Family Name<span class="req-star">*</span></label>
+                                    <input type="text" id="family_name" name="family_name" class="form-control" maxlength="28" value="{{ form_data.get('family_name', '') }}">
+                                    <div class="field-error" id="err-family_name">{{ errors.get('family_name', '') }}</div>
+                                </div>
+                                <div class="col-md-5 mb-3">
+                                    <label class="form-label fw-semibold" for="name_extension">Name Extension<span class="opt-tag">optional</span></label>
+                                    <select id="name_extension" name="name_extension" class="form-select">
+                                        <option value="" {% if form_data.get('name_extension', '') == '' %}selected{% endif %}>None</option>
+                                        <option value="Jr." {% if form_data.get('name_extension') == 'Jr.' %}selected{% endif %}>Jr.</option>
+                                        <option value="Sr." {% if form_data.get('name_extension') == 'Sr.' %}selected{% endif %}>Sr.</option>
+                                        <option value="Other" {% if form_data.get('name_extension') == 'Other' %}selected{% endif %}>Other</option>
+                                    </select>
+                                    <input type="text" id="name_extension_other" name="name_extension_other" class="form-control form-control-sm mt-2 {% if form_data.get('name_extension') != 'Other' %}d-none{% endif %}" placeholder="e.g., I, II, III, IV, IX, X" maxlength="10" value="{{ form_data.get('name_extension_other', '') }}">
+                                    <div class="field-error" id="err-name_extension">{{ errors.get('name_extension', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4 wizard-nav-btn">
+                                <button type="button" class="btn btn-outline-secondary btn-prev-step" data-current="2">&larr; Previous</button>
+                                <button type="button" class="btn btn-danger px-4 btn-next-step" data-current="2">Next &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- ================= STEP 3: ADDRESS ================= -->
+                        <div class="step-pane" id="step-3" data-step="3">
+                            <h5 class="fw-bold text-secondary mb-3">3. Current Address</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="purok_street">Purok / Street<span class="req-star">*</span></label>
+                                    <input type="text" id="purok_street" name="purok_street" class="form-control" placeholder="e.g., Purok 4 Mabini Street" value="{{ form_data.get('purok_street', '') }}">
+                                    <div class="field-error" id="err-purok_street">{{ errors.get('purok_street', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="barangay">Barangay<span class="req-star">*</span></label>
+                                    <input type="text" id="barangay" name="barangay" class="form-control" placeholder="e.g., Poblacion" value="{{ form_data.get('barangay', '') }}">
+                                    <div class="field-error" id="err-barangay">{{ errors.get('barangay', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="municipality_city">Municipality / City<span class="req-star">*</span></label>
+                                    <input type="text" id="municipality_city" name="municipality_city" class="form-control" placeholder="e.g., Cabadbaran City" value="{{ form_data.get('municipality_city', '') }}">
+                                    <div class="field-error" id="err-municipality_city">{{ errors.get('municipality_city', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="province">Province<span class="req-star">*</span></label>
+                                    <input type="text" id="province" name="province" class="form-control" placeholder="e.g., Agusan del Norte" value="{{ form_data.get('province', '') }}">
+                                    <div class="field-error" id="err-province">{{ errors.get('province', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="country">Country<span class="req-star">*</span></label>
+                                    <input type="text" id="country" name="country" class="form-control" value="{{ form_data.get('country', 'Philippines') }}">
+                                    <div class="field-error" id="err-country">{{ errors.get('country', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="zip_code">ZIP Code<span class="req-star">*</span></label>
+                                    <input type="text" id="zip_code" name="zip_code" class="form-control" placeholder="e.g., 8605" maxlength="4" value="{{ form_data.get('zip_code', '') }}">
+                                    <div class="field-error" id="err-zip_code">{{ errors.get('zip_code', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4 wizard-nav-btn">
+                                <button type="button" class="btn btn-outline-secondary btn-prev-step" data-current="3">&larr; Previous</button>
+                                <button type="button" class="btn btn-danger px-4 btn-next-step" data-current="3">Next &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- ================= STEP 4: NSRC DRRM PROFILE & CONTACT ================= -->
+                        <div class="step-pane" id="step-4" data-step="4">
+                            <h5 class="fw-bold text-secondary mb-3">4. NSRC DRRM Profile & Contact</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="email">Email Address (for OTP)<span class="req-star">*</span></label>
+                                    <input type="email" id="email" name="email" class="form-control" placeholder="name@example.com" maxlength="100" value="{{ form_data.get('email', '') }}">
+                                    <div class="field-error" id="err-email">{{ errors.get('email', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="fb_name">Facebook Profile Name<span class="opt-tag">optional</span></label>
+                                    <input type="text" id="fb_name" name="fb_name" class="form-control" placeholder="e.g., Juan Dela Cruz" value="{{ form_data.get('fb_name', '') }}">
+                                    <div class="field-error" id="err-fb_name">{{ errors.get('fb_name', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="personal_contact">Personal Contact Number<span class="req-star">*</span></label>
+                                    <input type="text" id="personal_contact" name="personal_contact" class="form-control" placeholder="09XXXXXXXXX" maxlength="11" value="{{ form_data.get('personal_contact', '') }}">
+                                    <div class="field-error" id="err-personal_contact">{{ errors.get('personal_contact', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="emergency_contact">Emergency Contact Number<span class="req-star">*</span></label>
+                                    <input type="text" id="emergency_contact" name="emergency_contact" class="form-control" placeholder="09XXXXXXXXX" maxlength="11" value="{{ form_data.get('emergency_contact', '') }}">
+                                    <div class="field-error" id="err-emergency_contact">{{ errors.get('emergency_contact', '') }}</div>
+                                </div>
+                            </div>
+
+                            <label class="form-label fw-semibold">Primary DRRM Skills & Competencies<span class="req-star">*</span></label>
+                            <div class="p-3 bg-light border rounded mb-1">
+                                {% set saved_skills = form_data.get('drrm_skills', []) %}
+                                {% for sk in ['First Aid', 'Basic Life Support', 'Search and Rescue', 'Logistics', 'Relief Distribution', 'Water Rescue'] %}
+                                <div class="form-check">
+                                    <input class="form-check-input skill-cb" type="checkbox" name="drrm_skills" value="{{ sk }}" id="skill-{{ loop.index }}" {% if sk in saved_skills %}checked{% endif %}>
+                                    <label class="form-check-label" for="skill-{{ loop.index }}">{{ sk }}</label>
+                                </div>
+                                {% endfor %}
+
+                                <div class="form-check mt-2">
+                                    <input class="form-check-input" type="checkbox" id="skillOtherToggle" {% if form_data.get('drrm_skills_other') %}checked{% endif %}>
+                                    <label class="form-check-label" for="skillOtherToggle">Others (please specify):</label>
+                                    <input type="text" name="drrm_skills_other" id="otherSkillInput" class="form-control form-control-sm mt-1" placeholder="Type other skills here..." value="{{ form_data.get('drrm_skills_other', '') }}">
+                                </div>
+                            </div>
+                            <div class="field-error mb-3" id="err-drrm_skills">{{ errors.get('drrm_skills', '') }}</div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="last_training_date">Date of Last DRRM Training<span class="opt-tag">optional</span></label>
+                                    <input type="date" id="last_training_date" name="last_training_date" class="form-control" value="{{ form_data.get('last_training_date', '') }}">
+                                    <div class="field-error" id="err-last_training_date">{{ errors.get('last_training_date', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="medical_limitations">Personal Medical Limitations<span class="opt-tag">optional</span></label>
+                                    <input type="text" id="medical_limitations" name="medical_limitations" class="form-control" maxlength="100" placeholder="Letters, spaces, commas only (encrypted)" value="{{ form_data.get('medical_limitations', '') }}">
+                                    <div class="field-error" id="err-medical_limitations">{{ errors.get('medical_limitations', '') }}</div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4 wizard-nav-btn">
+                                <button type="button" class="btn btn-outline-secondary btn-prev-step" data-current="4">&larr; Previous</button>
+                                <button type="button" class="btn btn-danger px-4 btn-next-step" data-current="4">Next &rarr;</button>
+                            </div>
+                        </div>
+
+                        <!-- ================= STEP 5: ACCOUNT SECURITY, CAPTCHA & PRIVACY ================= -->
+                        <div class="step-pane" id="step-5" data-step="5">
+                            <h5 class="fw-bold text-secondary mb-3">5. Account Security & Data Privacy</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="username">Username<span class="req-star">*</span></label>
+                                <input type="text" id="username" name="username" class="form-control" minlength="6" maxlength="19" placeholder="Starts with a letter, 6–19 alphanumeric chars" value="{{ form_data.get('username', '') }}">
+                                <div id="username-status" class="small mt-1"></div>
+                                <div class="field-error" id="err-username">{{ errors.get('username', '') }}</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="regPassword">Password<span class="req-star">*</span></label>
+                                    <div class="input-group">
+                                        <input type="password" name="password" id="regPassword" class="form-control" minlength="8" maxlength="64">
+                                        <button class="btn btn-outline-secondary btn-toggle-pwd" type="button" data-target="regPassword">Show</button>
+                                    </div>
+                                    <div class="progress mt-2" style="height: 6px;">
+                                        <div class="progress-bar" id="pwdStrengthBar" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="small mt-1" id="pwdStrengthText">Strength: — (8–64 chars; Weak cannot submit)</div>
+                                    <div class="field-error" id="err-password">{{ errors.get('password', '') }}</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-semibold" for="regConfirmPassword">Re-enter Password<span class="req-star">*</span></label>
+                                    <div class="input-group">
+                                        <input type="password" name="confirm_password" id="regConfirmPassword" class="form-control" minlength="8" maxlength="64">
+                                        <button class="btn btn-outline-secondary btn-toggle-pwd" type="button" data-target="regConfirmPassword">Show</button>
+                                    </div>
+                                    <div class="field-error" id="err-confirm_password">{{ errors.get('confirm_password', '') }}</div>
+                                </div>
+                            </div>
+
+                            <h6 class="fw-semibold text-secondary mt-3 mb-2">Authentication Questions (Seed: Q1, Q4, Q6)</h6>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="auth_q1">1. What was the name of your first pet?<span class="req-star">*</span></label>
+                                <input type="text" id="auth_q1" name="auth_q1" class="form-control" placeholder="Letters and spaces only (2–50 chars)">
+                                <div class="field-error" id="err-auth_q1">{{ errors.get('auth_q1', '') }}</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="auth_q4">2. What is your mother's maiden first name?<span class="req-star">*</span></label>
+                                <input type="text" id="auth_q4" name="auth_q4" class="form-control" placeholder="Letters and spaces only (2–50 chars)">
+                                <div class="field-error" id="err-auth_q4">{{ errors.get('auth_q4', '') }}</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="auth_q6">3. What was the first song you learned by heart?<span class="req-star">*</span></label>
+                                <input type="text" id="auth_q6" name="auth_q6" class="form-control" placeholder="Letters and spaces only (2–50 chars)">
+                                <div class="field-error" id="err-auth_q6">{{ errors.get('auth_q6', '') }}</div>
+                            </div>
+
+                            <!-- Server-Verified Image CAPTCHA -->
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="captcha_input">Security Check (CAPTCHA)<span class="req-star">*</span></label>
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <img src="/captcha" id="captchaImg" alt="CAPTCHA" class="border rounded shadow-sm" height="55">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="refreshCaptchaBtn">↻ Refresh</button>
+                                </div>
+                                <input type="text" id="captcha_input" name="captcha_input" class="form-control" placeholder="Enter the 6 characters shown above" autocomplete="off">
+                                <div class="field-error" id="err-captcha_input">{{ errors.get('captcha_input', '') }}</div>
+                            </div>
+
+                            <!-- RA 10173 Privacy Consent Checkbox (unchecked by default) -->
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="checkbox" name="privacy_consent" value="agreed" id="privacyConsent">
+                                <label class="form-check-label small" for="privacyConsent">
+                                    I have read the <a href="/privacy-notice" target="_blank" class="text-danger fw-semibold">Privacy Notice</a> and agree to the collection and processing of my personal data in accordance with the Data Privacy Act of 2012 (RA 10173).<span class="req-star">*</span>
+                                </label>
+                            </div>
+                            <div class="field-error mb-3" id="err-privacy_consent">{{ errors.get('privacy_consent', '') }}</div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-outline-secondary wizard-nav-btn btn-prev-step" data-current="5">&larr; Previous</button>
+                                <button type="submit" class="btn btn-danger fw-bold px-4">Complete Registration</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center py-3 text-muted mt-auto">
+    <small>&copy; 2026 Zydane Angelo B. Adanza. All rights reserved.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/register.js"></script>
+</body>
+</html>

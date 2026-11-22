@@ -1,0 +1,29 @@
+.req-star { color: #dc3545; margin-left: 2px; font-weight: bold; }
+.opt-tag { color: #dc3545; font-size: 0.82rem; margin-left: 4px; font-weight: normal; }
+.field-error { color: #dc3545; font-size: 0.85rem; margin-top: 4px; min-height: 1rem; }
+.field-ok { color: #198754; font-size: 0.85rem; margin-top: 4px; }
+
+/* No-JS fallback: show all sections and hide wizard controls */
+body:not(.js-enabled) .step-pane {
+    display: block;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 1.5rem;
+}
+body:not(.js-enabled) .wizard-nav-btn,
+body:not(.js-enabled) #wizardHeader {
+    display: none !important;
+}
+
+/* JS-enabled wizard mode */
+body.js-enabled .step-pane { display: none; }
+body.js-enabled .step-pane.active { display: block; }
+
+.honeypot-field {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+}

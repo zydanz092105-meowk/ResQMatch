@@ -1,0 +1,297 @@
+/* =====================================================================
+   ResQMatch — Emergency Command Navy Theme (External Stylesheet)
+   ===================================================================== */
+
+:root {
+    --cmd-obsidian: #090F1E;
+    --cmd-navy-dark: #0F172A;
+    --cmd-navy-mid: #1E293B;
+    --cmd-navy-accent: #1E3A8A;
+    --cmd-navy-hover: #172554;
+    --cmd-canvas: #F1F5F9;
+    --cmd-surface: #FFFFFF;
+    --cmd-border: #E2E8F0;
+    --cmd-text: #1E293B;
+    --cmd-muted: #64748B;
+    --cmd-crimson: #DC2626;
+    --cmd-crimson-dark: #B91C1C;
+    --cmd-emerald: #059669;
+    --cmd-amber: #D97706;
+}
+
+/* Base Canvas & Typography */
+body.bg-light {
+    background-color: var(--cmd-canvas) !important;
+    color: var(--cmd-text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Prospect Name Bar (Above Header — Section 3.1) */
+body > div.bg-dark {
+    background-color: var(--cmd-obsidian) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.02em;
+    font-size: 0.8rem;
+}
+
+/* Main Header & Navbar (Logged-Out & Logged-In) */
+header.bg-danger,
+nav.navbar.bg-danger {
+    background: linear-gradient(135deg, var(--cmd-navy-dark) 0%, var(--cmd-navy-mid) 100%) !important;
+    border-bottom: 3px solid var(--cmd-navy-accent);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14) !important;
+}
+
+.navbar-brand {
+    letter-spacing: 0.015em;
+    font-size: 1.15rem;
+}
+
+.navbar-nav .nav-link {
+    padding: 0.5rem 0.85rem !important;
+    font-size: 0.92rem;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar-nav .nav-link:hover:not(.disabled) {
+    color: #93C5FD !important;
+}
+
+.navbar-nav .nav-link.active {
+    color: #FFFFFF !important;
+    border-bottom-color: #FFFFFF;
+}
+
+.navbar-nav .nav-link.text-warning {
+    color: #FBBF24 !important;
+}
+
+.navbar .btn-outline-light {
+    background-color: #FFFFFF;
+    color: var(--cmd-navy-dark);
+    border-color: #FFFFFF;
+    font-weight: 600;
+    padding: 0.3rem 0.9rem;
+    border-radius: 6px;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #E2E8F0;
+    border-color: #E2E8F0;
+    color: var(--cmd-obsidian);
+}
+
+/* Elevated Cards */
+.card {
+    background-color: var(--cmd-surface);
+    border: 1px solid var(--cmd-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card-header {
+    border-bottom: 1px solid var(--cmd-border);
+}
+
+.card-header.bg-white {
+    background-color: #F8FAFC !important;
+}
+
+.card-header.bg-danger {
+    background: linear-gradient(135deg, var(--cmd-navy-dark) 0%, var(--cmd-navy-accent) 100%) !important;
+    border-bottom: none;
+}
+
+.card.border-danger {
+    border: 1px solid var(--cmd-navy-accent) !important;
+}
+
+/* Authoritative Navy Headings (Keep Inline Validation & Errors Crimson) */
+h1.text-danger,
+h2.text-danger,
+h3.text-danger,
+h4.text-danger,
+h5.text-danger,
+#current-desc.text-danger {
+    color: var(--cmd-navy-dark) !important;
+}
+
+span.text-danger,
+small.text-danger,
+.invalid-feedback,
+#statFailed.text-danger {
+    color: var(--cmd-crimson) !important;
+}
+
+/* Primary Buttons (Command Navy) vs. Destructive Actions (Crimson) */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.btn-danger {
+    background-color: var(--cmd-navy-accent) !important;
+    border-color: var(--cmd-navy-accent) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: var(--cmd-navy-hover) !important;
+    border-color: var(--cmd-navy-hover) !important;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+}
+
+/* Navigation / Secondary Links styled in Navy Outline */
+a.btn-outline-danger {
+    color: var(--cmd-navy-accent) !important;
+    border-color: var(--cmd-navy-accent) !important;
+}
+
+a.btn-outline-danger:hover {
+    background-color: var(--cmd-navy-accent) !important;
+    color: #FFFFFF !important;
+}
+
+/* Destructive Buttons (Delete, Remove, Reject, Decline, Resign) Stay Crimson */
+button.btn-outline-danger {
+    color: var(--cmd-crimson) !important;
+    border-color: var(--cmd-crimson) !important;
+}
+
+button.btn-outline-danger:hover {
+    background-color: var(--cmd-crimson) !important;
+    color: #FFFFFF !important;
+}
+
+.btn-dark {
+    background-color: var(--cmd-navy-dark) !important;
+    border-color: var(--cmd-navy-dark) !important;
+}
+
+.btn-dark:hover {
+    background-color: var(--cmd-navy-accent) !important;
+    border-color: var(--cmd-navy-accent) !important;
+}
+
+.btn-success {
+    background-color: var(--cmd-emerald) !important;
+    border-color: var(--cmd-emerald) !important;
+}
+
+/* Pill Badges & Skill Tags */
+.badge {
+    border-radius: 999px;
+    padding: 0.42em 0.85em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+td .badge.bg-danger,
+.card-body .badge.bg-danger {
+    background-color: var(--cmd-navy-dark) !important;
+    color: #FFFFFF !important;
+}
+
+/* Security Monitor High-Severity & Blocked Badges Stay Crimson */
+#topIpsBody .badge.bg-danger,
+#flagsContainer .badge.bg-danger {
+    background-color: var(--cmd-crimson) !important;
+    color: #FFFFFF !important;
+}
+
+/* Tables (Members Directory & Security Logs) */
+.table {
+    color: var(--cmd-text);
+}
+
+.table thead th {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--cmd-muted);
+    background-color: #F8FAFC;
+    border-bottom: 2px solid var(--cmd-border);
+    padding: 0.85rem 1rem;
+}
+
+.table thead.table-dark th {
+    background-color: var(--cmd-navy-dark) !important;
+    color: #F8FAFC !important;
+    border-bottom: none;
+}
+
+.table tbody td {
+    padding: 0.85rem 1rem;
+    border-color: var(--cmd-border);
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #F8FAFC;
+}
+
+/* Form Controls & Focus States */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #CBD5E1;
+    color: var(--cmd-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cmd-navy-accent);
+    box-shadow: 0 0 0 0.2rem rgba(30, 58, 138, 0.16);
+}
+
+.form-check-input:checked {
+    background-color: var(--cmd-navy-accent);
+    border-color: var(--cmd-navy-accent);
+}
+
+/* Notifications & Alert Accents */
+.list-group-item {
+    border-color: var(--cmd-border);
+}
+
+.list-group-item.bg-warning-subtle {
+    background-color: #FFFBEB !important;
+    border-left: 4px solid var(--cmd-amber);
+}
+
+.alert {
+    border-radius: 10px;
+}
+
+/* Admin Dashboard KPI Accent Stripes */
+.card:has(#statSuccess) { border-left: 4px solid var(--cmd-emerald) !important; }
+.card:has(#statFailed) { border-left: 4px solid var(--cmd-crimson) !important; }
+.card:has(#statLocked) { border-left: 4px solid var(--cmd-amber) !important; }
+.card:has(#statIpBlocked) { border-left: 4px solid var(--cmd-navy-dark) !important; }
+.card:has(#statOtp) { border-left: 4px solid var(--cmd-navy-accent) !important; }
+.card:has(#statAlerts) { border-left: 4px solid #0284C7 !important; }
+
+/* Section 15 Zero-Inline-CSS Utility Classes (Admin Dashboard) */
+.flags-scroll-box {
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.ua-cell,
+#eventsTableBody td.text-truncate {
+    max-width: 300px;
+}
+
+/* Footer */
+footer {
+    background-color: #F8FAFC;
+    border-top: 1px solid var(--cmd-border);
+    color: var(--cmd-muted) !important;
+    font-size: 0.82rem;
+}
