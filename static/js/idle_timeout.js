@@ -1,6 +1,6 @@
 // Seeded idle timeout: 8 minutes (480s). Warn 1 minute (60s) before auto-logout.
 (function () {
-    const TOTAL_IDLE_SECONDS = 8 * 60; // the original is 8 * 60 and the 70 is temporary for testing purposes
+    const TOTAL_IDLE_SECONDS = 8 * 60; // 8 minutes for production
     const WARN_BEFORE_SECONDS = 60;
     const KEEP_ALIVE_THROTTLE_MS = 60 * 1000;
 

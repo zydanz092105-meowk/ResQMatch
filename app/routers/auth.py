@@ -32,6 +32,13 @@ from app.validators import validate_name_field, validate_title_place, validate_a
 
 router = APIRouter()
 
+MAX_LOGIN_ATTEMPTS = 3
+
+
+def _format_attempt_display(count: int, max_attempts: int = MAX_LOGIN_ATTEMPTS) -> str:
+    safe_count = max(1, min(int(count), max_attempts))
+    return f"Wrong password attempts: {safe_count} of {max_attempts}"
+
 
 @router.get("/", response_class=HTMLResponse)
 async def home(request: Request):
@@ -440,6 +447,7 @@ async def show_login_form(request: Request):
             "timeout_msg": timeout_msg,
             "success_msg": success_msg,
             "error_msg": None,
+            "attempt_msg": None,
             "show_forgot": False,
             "lockout_seconds": 0,
         },
@@ -477,6 +485,7 @@ async def process_login(
                     "request": request,
                     "csrf_token": get_csrf_token(request),
                     "error_msg": "Too many failed attempts from your network. Temporarily blocked.",
+                    "attempt_msg": None,
                     "show_forgot": True,
                     "lockout_seconds": ip_block_remaining,
                 },
@@ -493,6 +502,7 @@ async def process_login(
                     "request": request,
                     "csrf_token": get_csrf_token(request),
                     "error_msg": "Invalid CAPTCHA code. Please try again.",
+                    "attempt_msg": None,
                     "show_forgot": False,
                     "lockout_seconds": 0,
                 },
@@ -515,6 +525,7 @@ async def process_login(
                 log_event(cursor, request, "LOGIN_FAILED", username, user_id=user_id, details="Attempt while account locked")
                 conn.commit()
                 time_left_seconds = max(1, int((locked_until - datetime.now()).total_seconds()))
+                attempt_display = failed_attempts if failed_attempts else MAX_LOGIN_ATTEMPTS
                 return templates.TemplateResponse(
                     request=request,
                     name="login.html",
@@ -522,6 +533,7 @@ async def process_login(
                         "request": request,
                         "csrf_token": get_csrf_token(request),
                         "error_msg": "Invalid username or password.",
+                        "attempt_msg": _format_attempt_display(attempt_display, MAX_LOGIN_ATTEMPTS),
                         "show_forgot": True,
                         "lockout_seconds": time_left_seconds,
                     },
@@ -529,6 +541,7 @@ async def process_login(
                 )
 
             if pwd_context.verify(password, pwd_hash):
+                request.session.pop("guest_login_attempts", None)
                 if not is_verified:
                     generate_and_send_otp(cursor, request, user_id, username, email, "register")
                     conn.commit()
@@ -551,10 +564,11 @@ async def process_login(
                 request.session["otp_last_sent"] = datetime.now().isoformat()
                 return RedirectResponse(url="/verify-otp", status_code=303)
             else:
-                failed_attempts, lockout_seconds = apply_failed_attempt_and_lockout(
+                updated_attempts, lockout_seconds = apply_failed_attempt_and_lockout(
                     cursor, request, user_id, username, email, failed_attempts, "Bad password"
                 )
                 conn.commit()
+                cycle_attempt = ((updated_attempts - 1) % MAX_LOGIN_ATTEMPTS) + 1 if updated_attempts > 0 else 1
                 return templates.TemplateResponse(
                     request=request,
                     name="login.html",
@@ -562,7 +576,8 @@ async def process_login(
                         "request": request,
                         "csrf_token": get_csrf_token(request),
                         "error_msg": "Invalid username or password.",
-                        "show_forgot": failed_attempts >= SEED_FORGOT_PW_TRIG,
+                        "attempt_msg": _format_attempt_display(cycle_attempt, MAX_LOGIN_ATTEMPTS),
+                        "show_forgot": updated_attempts >= SEED_FORGOT_PW_TRIG,
                         "lockout_seconds": lockout_seconds,
                     },
                     status_code=403 if lockout_seconds > 0 else 401,
@@ -571,6 +586,8 @@ async def process_login(
             log_event(cursor, request, "LOGIN_FAILED", username, details="Unknown username")
             ip_sec = check_and_enforce_ip_block(cursor, request, username)
             conn.commit()
+            guest_count = (request.session.get("guest_login_attempts", 0) % MAX_LOGIN_ATTEMPTS) + 1
+            request.session["guest_login_attempts"] = guest_count
             return templates.TemplateResponse(
                 request=request,
                 name="login.html",
@@ -578,6 +595,7 @@ async def process_login(
                     "request": request,
                     "csrf_token": get_csrf_token(request),
                     "error_msg": "Invalid username or password.",
+                    "attempt_msg": _format_attempt_display(guest_count, MAX_LOGIN_ATTEMPTS),
                     "show_forgot": False,
                     "lockout_seconds": ip_sec,
                 },
